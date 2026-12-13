@@ -60,18 +60,20 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "sauna-app-hiif.onrender.com", protocol: "https" }
 
-    config.action_mailer.delivery_method = :smtp
+  config.action_mailer.delivery_method = :smtp
 
-    # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-    config.action_mailer.smtp_settings = {
-      user_name: ENV["GMAIL_USERNAME"],
-      password: ENV["GMAIL_PASSWORD"],
-      address: "smtp.example.com",
-      port: 587,
-      domain:  "sauna-app-hiif.onrender.com",
-      authentication: :plain,
-      enable_starttls_auto: true
-    }
+  # Brevo の SMTP リレーを使用する。Render の無料プランは 25/465/587 番を遮断するため 2525 番で接続する。
+  config.action_mailer.smtp_settings = {
+    address: "smtp-relay.brevo.com",
+    port: 2525,
+    domain: "sauna-app-hiif.onrender.com",
+    user_name: ENV["BREVO_SMTP_LOGIN"],
+    password: ENV["BREVO_SMTP_KEY"],
+    authentication: :plain,
+    enable_starttls_auto: true,
+    open_timeout: 10,
+    read_timeout: 10
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
