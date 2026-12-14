@@ -44,7 +44,7 @@ gem "thruster", require: false
   gem "cloudinary"
 
   # cssフレームワークの導入
-  gem "tailwindcss-rails", "~> 3.3.1"
+  gem "tailwindcss-rails", "~> 4.4.0"
 
   # google_map_apiの導入
   gem "geocoder"
